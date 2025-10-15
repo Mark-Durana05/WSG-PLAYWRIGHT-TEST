@@ -1,3 +1,13 @@
+// Run this test with:
+/*
+
+Whole folder: 
+npx playwright test WSGTests/Login.spec.js --project=chromium --workers=1 --retries=0 --reporter=list,html --timeout=60000 --headed
+
+Single file:
+npx playwright test WSGTests/Login/LGN-03.spec.js --workers=1 --headed
+*/
+
 import { test, expect } from '@playwright/test';
 import { goToAuthPage } from '../helpers/global.js';
 
