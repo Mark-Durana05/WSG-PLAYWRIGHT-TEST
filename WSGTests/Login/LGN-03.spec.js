@@ -13,7 +13,7 @@ import { goToAuthPage } from '../helpers/global.js';
 
 // LGN-02: Invalid email with valid password should not log in
 
-test('User cannot login with invalid email and valid password', async ({ page }) => {
+test('User cannot login with valid email and valid password', async ({ page }) => {
   // Step 1: Navigate to the login page
   await goToAuthPage(page);
 
