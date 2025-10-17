@@ -18,7 +18,7 @@ test('User cannot login with valid email and valid password', async ({ page }) =
   await goToAuthPage(page);
 
   // Step 2: Fill in valid email
-  await page.getByPlaceholder('Email').fill('admin');
+  await page.getByPlaceholder('Email').fill('admin@jlabs.team');
 
   // Step 3: Fill in valid password
   await page.getByPlaceholder('Password').fill('123456');
