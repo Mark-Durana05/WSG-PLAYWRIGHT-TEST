@@ -1,3 +1,7 @@
+/*
+npx playwright test WSGTests/helpers/save-auth-state.spec.js
+*/
+
 import fs from 'fs';
 import { AUTH_FILE } from './constants.js';
 import { loginAdmin } from './auth.js';

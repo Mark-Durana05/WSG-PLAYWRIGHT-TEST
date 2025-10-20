@@ -11,7 +11,6 @@ npx playwright test WSGTests/Login/LGN-04.spec.js --workers=1 --retries=0 --repo
 import { test, expect } from '@playwright/test';
 import { goToAuthPage } from '../helpers/global.js';
 
-// LGN-02: Invalid email with valid password should not log in
 
 test('User cannot login with invalid email and valid password', async ({ page }) => {
   // Step 1: Navigate to the login page
