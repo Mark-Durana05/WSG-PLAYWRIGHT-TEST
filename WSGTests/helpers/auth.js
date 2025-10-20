@@ -10,4 +10,6 @@ export async function loginAdmin(page) {
   await page.getByPlaceholder('Password').fill(ADMIN_PASSWORD);
   await page.getByRole('button', { name: 'Log In' }).click();
   await page.waitForURL(/\/wsg\/project/); // Adjust if your dashboard URL is different
+  await page.getByRole('button', { name: 'Select Project' }).click();
+  await page.getByRole('option', { name: 'Test 1' }).click();
 }

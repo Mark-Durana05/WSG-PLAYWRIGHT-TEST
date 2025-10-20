@@ -1,10 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { loginAdmin } from '../helpers/auth.js';
 
 
-const credentials = {
-  email: 'admin@jlabs.team',
-  password: '123456',
-};
 
 const testPersonnel = {
   Fname: 'Mark',
@@ -24,9 +21,7 @@ const testEditPersonnel = {
 
 async function login(page) {
   await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  await page.getByRole('textbox', { name: 'Email' }).fill(credentials.email);
-  await page.getByRole('textbox', { name: 'Password' }).fill(credentials.password);
-  await page.getByRole('button', { name: 'Log In' }).click();
+  await loginAdmin(page);
   await page.getByText('Personnel').click();
 }
 
