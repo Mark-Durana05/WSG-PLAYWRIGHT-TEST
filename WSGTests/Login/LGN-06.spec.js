@@ -9,12 +9,12 @@ npx playwright test WSGTests/Login/LGN-06.spec.js --workers=1 --headed
 */
 
 import { test, expect } from '@playwright/test';
-import { goToAuthPage } from '../helpers/global.js';
+import { ENV_URLS, ENV } from '../helpers/constants.js';
 
 
 test('Verify if the user cannot log in with a deleted account', async ({ page }) => {
   // Step 1: Navigate to the login page
-  await goToAuthPage(page);
+  await page.goto(`${ENV_URLS[ENV]}/auth/login`);
 
   // Step 2: Fill in deleted email/username
   await page.getByPlaceholder('Email').fill('deletedaccount@mailnesia.com');

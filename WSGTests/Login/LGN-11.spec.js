@@ -12,12 +12,12 @@ npx playwright test WSGTests/Login/LGN-11.spec.js --workers=1 --retries=0 --repo
 */
 
 import { test, expect } from '@playwright/test';
-import { goToAuthPage } from '../helpers/global.js';
+import { ENV_URLS, ENV } from '../helpers/constants.js';
 
 
 test('Verify if the "Show/Hide" icon is hidden when password field is empty', async ({ page }) => {
   // Step 1: Navigate to the login page
-  await goToAuthPage(page);
+  await page.goto(`${ENV_URLS[ENV]}/auth/login`);
   await page.waitForLoadState('networkidle');
 
   // Step 2: Locate the password field and toggle button

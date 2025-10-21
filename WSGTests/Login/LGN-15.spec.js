@@ -12,12 +12,12 @@ npx playwright test WSGTests/Login/LGN-15.spec.js --workers=1 --retries=0 --repo
 */
 
 import { test, expect } from '@playwright/test';
-import { goToAuthPage } from '../helpers/global.js';
+import { ENV_URLS, ENV } from '../helpers/constants.js';
 
 
 test('Verify if the user cannot log in until all mandatory fields are filled', async ({ page }) => {
   // Step 1: Navigate to the login page
-  await goToAuthPage(page);
+  await page.goto(`${ENV_URLS[ENV]}/auth/login`);
   await page.waitForLoadState('networkidle');
   
   const emailField = page.getByPlaceholder('Email');

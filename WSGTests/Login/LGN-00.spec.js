@@ -1,7 +1,4 @@
 import { test, expect } from '@playwright/test'; // Make sure 'expect' is imported
-import { AUTH_FILE } from '../helpers/constants.js';
-
-test.use({ storageState: AUTH_FILE });
 
 test('My test using saved login', async ({ page }) => {
   // Navigate to the protected page

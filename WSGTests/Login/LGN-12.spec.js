@@ -12,12 +12,12 @@ npx playwright test WSGTests/Login/LGN-12.spec.js --workers=1 --retries=0 --repo
 */
 
 import { test, expect } from '@playwright/test';
-import { goToAuthPage } from '../helpers/global.js';
+import { ENV_URLS, ENV } from '../helpers/constants.js';
 
 
 test('Verify if the user can log in when email has trailing spaces', async ({ page }) => {
   // Step 1: Navigate to the login page
-  await goToAuthPage(page);
+  await page.goto(`${ENV_URLS[ENV]}/auth/login`);
 
   // Step 2: Fill in valid email with trailing spaces
   const emailWithSpaces = 'admin@jlabs.team   '; // Email with trailing spaces
