@@ -36,64 +36,48 @@ export default defineConfig({
   projects: [
     // ========================================
     // 1. SETUP PROJECT - Runs authentication ONCE
-    // 
-    // FIX: Adding 'workers: 1' ensures the storage file is written safely.
-    // NOTE: This project is only run when explicitly called by 'dependencies: ["setup"]'
     // ========================================
     {
       name: 'setup',
       testMatch: '**/auth.setup.js',
-      workers: 1, // Ensure single execution for state saving
-      // Adding testDir: './' ensures the file is found relative to config, 
-      // but it might still be found by the global testDir. The dependency chain should be sufficient.
     },
 
     // ========================================
-    // 2. GUEST TESTS - No authentication (Login folder only)
+    // 2. GUEST TESTS - No authentication
+    // Runs for files ONLY in the Login directory
     // ========================================
     {
       name: 'chromium-guest',
-      testMatch: '**/Login/**/*.spec.js',
+      testMatch: '**/Login/LGN-00.spec.js', // Target only the unauthenticated test files if needed
       use: {
         ...devices['Desktop Chrome'],
-        // No storageState - runs as guest user
+        // Explicitly clear storageState for guest/unauthenticated tests
+        storageState: { cookies: [], origins: [] }, 
       },
     },
-
+    
     // ========================================
-    // 3. AUTHENTICATED TESTS - All other tests automatically authenticated
+    // 3. AUTHENTICATED TESTS (DEFAULT)
+    // Runs for all tests *except* the ones matched by other projects
     // ========================================
     {
       name: 'chromium-authenticated',
-      // Test match logic:
-      // 1. Match all .spec.js files
-      // 2. EXCLUDE Login folder (handled by chromium-guest)
-      // 3. EXCLUDE helpers folder (setup/manual save scripts)
       testMatch: [
         '**/*.spec.js',
-        '!**/Login/**/*.spec.js',     
-        '!**/helpers/**/*.spec.js',   
+        '!**/Login/LGN-00.spec.js', // Exclude the dedicated guest test
+        '!**/auth.setup.js',        // Exclude setup file itself
       ],
+      // THIS IS THE KEY: Apply the storageState globally to this project
       use: {
         ...devices['Desktop Chrome'],
-        storageState: AUTH_FILE, // ✅ This is the key for authentication
+        storageState: AUTH_FILE, // Uses the file created by 'setup'
       },
       dependencies: ['setup'], // Runs setup test exactly once before this project starts
     },
-
-    // ========================================
-    // OPTIONAL: Uncomment for other browsers
-    // Note: If you uncomment these, each one will add another run of the 'setup' test.
-    // ========================================
     
-    // Firefox - Guest (Login tests)
-    // {
-    //   name: 'firefox-guest',
-    //   testMatch: '**/Login/**/*.spec.js',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
-
-    // Firefox - Authenticated
+    // The rest of the commented out projects remain, but I've ensured the authenticated
+    // project above is set as the catch-all.
+    
     // {
     //   name: 'firefox-authenticated',
     //   testMatch: [
@@ -108,7 +92,6 @@ export default defineConfig({
     //   dependencies: ['setup'],
     // },
 
-    // Mobile Safari - Authenticated
     // {
     //   name: 'mobile-authenticated',
     //   testMatch: [
@@ -125,42 +108,30 @@ export default defineConfig({
   ],
 });
 
+
 // ============================================
-// 📖 USAGE COMMANDS
+// 📖 USAGE COMMANDS (NOW SIMPLIFIED!)
 // ============================================
 /*
 
 # Run ALL tests (setup + guest + authenticated)
 npx playwright test
 
-# Run only Login tests (guest mode - no auth)
+# Run your authenticated tests (now the default)
+npx playwright test WSGTests/Login/LGN-04.spec.js
+# OR:
+npx playwright test WSGTests/Dashboard/
+
+# Run specific folder with authentication (default)
+npx playwright test WSGTests/Dashboard 
+
+# Run only Login tests (guest mode)
 npx playwright test --project=chromium-guest
-
-# Run only authenticated tests
-npx playwright test --project=chromium-authenticated
-
-# Run specific folder with authentication
-npx playwright test WSGTests/Dashboard --project=chromium-authenticated
-
-# Run specific test file
-npx playwright test WSGTests/Login/LGN-01.spec.js
 
 # Run in headed mode (see browser)
 npx playwright test --headed
 
 # Run in debug mode
-npx playwright test --debug
-
-# Run in UI mode (interactive)
-npx playwright test --ui
-
-# Re-run only the authentication setup
-npx playwright test --project=setup
-
-# Run with specific workers
-npx playwright test --workers=1
-
-# Generate HTML report
-npx playwright show-report
+npx playwright test WSGTests/Login/LGN-04.spec.js --debug
 
 */
