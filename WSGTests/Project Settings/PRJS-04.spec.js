@@ -3,7 +3,6 @@ import { loginAdmin } from '../helpers/auth.js';
 
 async function login(page) {
   await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  await loginAdmin(page);
      await page.getByRole('button').filter({ name: "Select Project" }).first().click();
      await page.waitForTimeout(2000);
         await page.getByRole('option', { name: 'Test 1' }).click();
@@ -34,7 +33,7 @@ test('Edit Preferences(DataBase)', async ({ page }) => {
 });
 
   
-test.only('Edit Preferences(Flange Activities)', async ({ page }) => {
+test('Edit Preferences(Flange Activities)', async ({ page }) => {
   await page.getByText('Preferences').click();
   await page.getByRole('button', { name: 'Database' }).click();
   await page.getByRole('button', { name: 'Flange Activities' }).click();

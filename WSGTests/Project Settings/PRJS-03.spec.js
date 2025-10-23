@@ -3,7 +3,6 @@ import { loginAdmin } from '../helpers/auth.js';
 
 async function login(page) {
   await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  await loginAdmin(page);
      await page.getByRole('button').filter({ name: "Select Project" }).first().click();
      await page.waitForTimeout(2000);
         await page.getByRole('option', { name: 'Test 1' }).click();

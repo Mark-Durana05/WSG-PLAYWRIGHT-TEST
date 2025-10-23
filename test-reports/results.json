@@ -1,0 +1,370 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\playwright.config.js",
+    "rootDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/WSGTests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "test-reports/html"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-reports/results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/WSGTests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.setup\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "behind-login",
+        "name": "behind-login",
+        "testDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/WSGTests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "helpers\\login.setup.ts",
+      "file": "helpers/login.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Write login session data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2025-10-23T06:16:50.431Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ecf2cf39cbc944b871d-305353906121e55b566a",
+          "file": "helpers/login.setup.ts",
+          "line": 4,
+          "column": 6
+        }
+      ]
+    },
+    {
+      "title": "Documents\\DOC-03.spec.js",
+      "file": "Documents/DOC-03.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Documents Management (Invalid)",
+          "file": "Documents/DOC-03.spec.js",
+          "line": 112,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Create, link, and delete document workflow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "behind-login",
+                  "projectName": "behind-login",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30676,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js",
+                            "column": 32,
+                            "line": 107
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('cell', { name: 'Documents to Flange Registers' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Documents to Flange Registers' })\u001b[22m\n\u001b[2m    5 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n\u001b[0m \u001b[90m 105 |\u001b[39m   \u001b[36masync\u001b[39m verifyDocumentNotPresent(documentName\u001b[33m,\u001b[39m timeout \u001b[33m=\u001b[39m \u001b[35m10000\u001b[39m) {\n \u001b[90m 106 |\u001b[39m     \u001b[36mconst\u001b[39m documentCell \u001b[33m=\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'cell'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m documentName })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 107 |\u001b[39m     \u001b[36mawait\u001b[39m expect(documentCell)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m { timeout })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 108 |\u001b[39m   }\n \u001b[90m 109 |\u001b[39m\n \u001b[90m 110 |\u001b[39m }\u001b[0m\n\u001b[2m    at DocumentTestHelper.verifyDocumentNotPresent (C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:107:32)\u001b[22m\n\u001b[2m    at C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:229:20\u001b[22m\n\u001b[2m    at C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:210:5\u001b[22m"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "✓ Document created successfully\n"
+                        },
+                        {
+                          "text": "✓ Document linked to flange successfully\n"
+                        },
+                        {
+                          "text": "✓ Document deleted successfully\n"
+                        },
+                        {
+                          "text": "✓ Document removed from flange documents list\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Create new document with file upload",
+                          "duration": 3768
+                        },
+                        {
+                          "title": "Link document to flange register",
+                          "duration": 7261
+                        },
+                        {
+                          "title": "Delete document from documents list",
+                          "duration": 3412
+                        },
+                        {
+                          "title": "Verify document removal from flange register",
+                          "duration": 6917,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('cell', { name: 'Documents to Flange Registers' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Documents to Flange Registers' })\u001b[22m\n\u001b[2m    5 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('cell', { name: 'Documents to Flange Registers' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Documents to Flange Registers' })\u001b[22m\n\u001b[2m    5 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at DocumentTestHelper.verifyDocumentNotPresent (C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:107:32)\n    at C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:229:20\n    at C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:210:5",
+                            "location": {
+                              "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js",
+                              "column": 32,
+                              "line": 107
+                            },
+                            "snippet": "\u001b[0m \u001b[90m 105 |\u001b[39m   \u001b[36masync\u001b[39m verifyDocumentNotPresent(documentName\u001b[33m,\u001b[39m timeout \u001b[33m=\u001b[39m \u001b[35m10000\u001b[39m) {\n \u001b[90m 106 |\u001b[39m     \u001b[36mconst\u001b[39m documentCell \u001b[33m=\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'cell'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m documentName })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 107 |\u001b[39m     \u001b[36mawait\u001b[39m expect(documentCell)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m { timeout })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 108 |\u001b[39m   }\n \u001b[90m 109 |\u001b[39m\n \u001b[90m 110 |\u001b[39m }\u001b[0m"
+                          }
+                        }
+                      ],
+                      "startTime": "2025-10-23T06:17:07.882Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\test-results\\Documents-DOC-03-Documents-5591a-nd-delete-document-workflow-behind-login\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\test-results\\Documents-DOC-03-Documents-5591a-nd-delete-document-workflow-behind-login\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a15128fe3d7ece100589-2055c3d06bc6d19e7421",
+              "file": "Documents/DOC-03.spec.js",
+              "line": 121,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Documents Management - Individual Operations",
+          "file": "Documents/DOC-03.spec.js",
+          "line": 245,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Upload document only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "behind-login",
+                  "projectName": "behind-login",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "interrupted",
+                      "duration": 4909,
+                      "error": {
+                        "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Select Project' })\u001b[22m\n",
+                        "stack": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Select Project' })\u001b[22m\n\n    at DocumentTestHelper.selectProject (C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:23:69)\n    at C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:251:18",
+                        "location": {
+                          "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js",
+                          "column": 69,
+                          "line": 23
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 21 |\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[36masync\u001b[39m selectProject(projectName) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Select Project'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m projectName })\u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m   }\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js",
+                            "column": 69,
+                            "line": 23
+                          },
+                          "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Select Project' })\u001b[22m\n\n\n\u001b[0m \u001b[90m 21 |\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[36masync\u001b[39m selectProject(projectName) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Select Project'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m projectName })\u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m   }\u001b[0m\n\u001b[2m    at DocumentTestHelper.selectProject (C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:23:69)\u001b[22m\n\u001b[2m    at C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js:251:18\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-23T06:17:42.292Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\test-results\\Documents-DOC-03-Documents-17363-ations-Upload-document-only-behind-login\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\test-results\\Documents-DOC-03-Documents-17363-ations-Upload-document-only-behind-login\\video.webm"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\Documents\\DOC-03.spec.js",
+                        "column": 69,
+                        "line": 23
+                      }
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a15128fe3d7ece100589-ef1940187f9ece591fd0",
+              "file": "Documents/DOC-03.spec.js",
+              "line": 254,
+              "column": 3
+            },
+            {
+              "title": "Link existing document to flange",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "behind-login",
+                  "projectName": "behind-login",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a15128fe3d7ece100589-9bb6950a1cf0a3040fc9",
+              "file": "Documents/DOC-03.spec.js",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "Verify document deletion cascade",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "behind-login",
+                  "projectName": "behind-login",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a15128fe3d7ece100589-0c28a239fa79e22e3abd",
+              "file": "Documents/DOC-03.spec.js",
+              "line": 283,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-10-23T06:16:47.396Z",
+    "duration": 60981.593,
+    "expected": 1,
+    "skipped": 3,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import path from 'path';
 
 
-test.describe.only('Documents Management', () => {
+test.describe.serial('Documents Management', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
      await page.getByRole('button', { name: 'Select Project' }).click();
@@ -69,17 +69,4 @@ test('Verify that users can delete documents', async ({ page }) => {
 
 });
 
-test('Verify that users cannot add new documents with invalid, missing required fields(Documents) and blank form', async ({ page }) => {
- await page.getByRole('button', { name: 'Documents' }).click();
-  await page.getByRole('button', { name: 'Add Document' }).first().click();
-  await page.getByRole('textbox', { name: 'File Name' }).fill('Sample File Name Edited');
-  await page.getByRole('textbox', { name: 'Number' }).fill("01");
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
-  expect(await page.getByText('File is required.'))
-  await page.waitForTimeout(2000);
-  await expect(page.getByRole('dialog')).toContainText('File is required.');
-  await expect(page.getByRole('dialog')).toContainText('File name is required');
-  await expect(page.getByRole('dialog')).toContainText('Number is required.');
 })
-});
-  

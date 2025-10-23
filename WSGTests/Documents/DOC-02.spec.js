@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import path from 'path';
 
 
-test.describe.only('Documents Management(Invalid)', () => {
+test.describe('Documents Management(Invalid)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
      await page.getByRole('button', { name: 'Select Project' }).click();
@@ -42,7 +42,7 @@ test('Verify that users cannot add new documents with invalid, missing required 
    await expect(page.getByRole('dialog')).toContainText('Number is required.');
 })
 
-test.only('Verify that users cannot add new documents if the number is not unique', async ({ page }) => {
+test('Verify that users cannot add new documents if the number is not unique', async ({ page }) => {
  const filePath = path.resolve(__dirname, '../../assets/Documents-sample.jpeg');
     await page.getByRole('button', { name: 'Documents' }).click();
   await page.getByRole('button', { name: 'Add Document' }).first().click();

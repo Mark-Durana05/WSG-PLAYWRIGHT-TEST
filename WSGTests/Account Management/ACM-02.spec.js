@@ -12,8 +12,12 @@ async function login(page) {
 // === Sorting Status Column Tests ===
 test.describe('Sorting Status Column', () => {
   test.beforeEach(async ({ page }) => {
-    await login(page);
-  });
+    await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
+     await page.getByRole('button', { name: 'Select Project' }).click();
+      await page.getByRole('option', { name: 'Test 1' }).click();
+      await page.getByText('Accounts').click();
+})
+  
   test('Status column can be sorted Active', async ({ page }) => {
     // Click on Status column header to sort
     await page.getByText('Status', { exact: true }).click();

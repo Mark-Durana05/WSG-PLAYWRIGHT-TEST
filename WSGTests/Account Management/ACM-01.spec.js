@@ -20,8 +20,11 @@ async function login(page) {
 
 test.describe('Account Management', () => {
   test.beforeEach(async ({ page }) => {
-    await login(page);
-  });
+    await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
+     await page.getByRole('button', { name: 'Select Project' }).click();
+      await page.getByRole('option', { name: 'Test 1' }).click();
+      await page.getByText('Accounts').click();
+})
 
   let email;
 
@@ -34,7 +37,7 @@ test.describe('Account Management', () => {
 
         await page.getByRole('textbox', { name: 'Email' }).fill(email);
         await page.locator('.react-select__input-container').first().click();
-        await page.locator('#react-select-2-option-1').click();
+         await page.getByRole('option', { name: 'Admin' }).click();
         await page.getByRole('button', { name: 'Invite' }).click();
         await expect(page.getByRole('alert').last()).toHaveText(
             /Account has been added successfully./,
@@ -42,6 +45,7 @@ test.describe('Account Management', () => {
       );
       console.log('Email used:', email);
       console.log('Account has been added successfully.');
+      await page.waitForTimeout(1000)
       break;
         } catch (e) {
             console.log('Email already in use, retrying...');
@@ -49,7 +53,7 @@ test.describe('Account Management', () => {
         }
 
     }});
-    test.only('User can edit personnel from project details list', async ({ page }) => {
+    test('User can edit personnel from project details list', async ({ page }) => {
     await expect(page.locator('table tbody tr').nth(1).locator('td').nth(0)).toHaveText(testAccount.name);
     await page.locator('table tbody tr').nth(1).locator('td').nth(0).click();
     await page.getByRole('button', { name: 'Edit' }).click();
@@ -65,7 +69,7 @@ test.describe('Account Management', () => {
   console.log('Account has been updated successfully.');
     });
 
-    test.only('User can disable personnel from project details list', async ({ page }) => {
+    test('User can disable personnel from project details list', async ({ page }) => {
     await expect(page.locator('table tbody tr').nth(1).locator('td').nth(0)).toHaveText(testEditAccount.name);
     await page.locator('table tbody tr').nth(1).locator('td').nth(0).click();
     await page.getByRole('button', { name: 'Disable' }).click();
@@ -90,4 +94,5 @@ test.describe('Account Management', () => {
   console.log('Account has been deleted successfully.');
     });
 })
+
 
