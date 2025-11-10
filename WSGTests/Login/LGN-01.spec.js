@@ -8,10 +8,10 @@ function generateUniqueMailnesiaEmail(baseName = 'wsg-invite-test') {
     return `${baseName}-${timestamp}@mailnesia.com`;
 }
 
-// LGN-04: Verify if the user can log in using email and auto-generated password (01)
+// Verify if the user can log in using email and auto-generated password (01)
 // This test runs as part of the 'chromium-authenticated' project, relying on the
 // auth.setup.js script to log in the Admin user and save the session state.
-test('LGN-04: Invite User and Verify Login with Auto-Generated Password', async ({ page, context }) => {
+test('Invite User and Verify Login with Auto-Generated Password', async ({ page, context }) => {
     // --- PART 1: ACCOUNT INVITATION (Performed by the already logged-in Admin) ---
 
     const uniqueEmail = generateUniqueMailnesiaEmail();
