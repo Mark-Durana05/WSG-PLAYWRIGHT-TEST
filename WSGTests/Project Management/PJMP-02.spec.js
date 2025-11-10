@@ -5,12 +5,6 @@ const credentials = {
   password: '123456',
 };
 
-async function login(page) {
-  await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  await page.getByRole('textbox', { name: 'Email' }).fill(credentials.email);
-  await page.getByRole('textbox', { name: 'Password' }).fill(credentials.password);
-  await page.getByRole('button', { name: 'Log In' }).click();
-}
 
 test.describe('Table Sorting Tests', () => {
 

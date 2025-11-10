@@ -4,7 +4,7 @@ async function login(page) {
   await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
      await page.getByRole('button').filter({ name: "Select Project" }).first().click();
      await page.waitForTimeout(2000);
-        await page.getByRole('option', { name: 'Test 1' }).click();
+        await page.getByRole('option', { name: 'Test 1' }).first().click();
            await page.waitForTimeout(2000);
      await page.getByRole('button').filter({ hasText: /^$/ }).click();
   await page.getByRole('button', { name: 'Project Settings' }).click();

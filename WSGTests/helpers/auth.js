@@ -13,3 +13,14 @@ export async function loginAdmin(page) {
   await page.getByRole('button', { name: 'Select Project' }).click();
   await page.getByRole('option', { name: 'Test 1' }).click();
 }
+
+export { ENV, ENV_URLS };
+
+
+export async function LoginUrl(page){
+    const BASE_URL = 'https://d28hbaebvkopun.cloudfront.net';
+    const PROJECT_NAME = 'Test 1';
+    await page.goto(`${BASE_URL}/auth/login`);
+    await page.getByRole('button', { name: 'Select Project' }).click();
+    await page.getByRole('option', { name: PROJECT_NAME }).first().click({ timeout: 60000 });
+}

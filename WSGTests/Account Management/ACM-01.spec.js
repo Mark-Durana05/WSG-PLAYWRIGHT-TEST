@@ -12,17 +12,13 @@ const testEditAccount = {
   name: 'Mark Chrstian Edited'
 };
 
-async function login(page) {
-  await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  await loginAdmin(page);
-  await page.getByText('Accounts').click();
-}
+
 
 test.describe('Account Management', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
-     await page.getByRole('button', { name: 'Select Project' }).click();
-      await page.getByRole('option', { name: 'Test 1' }).click();
+    await page.goto(`https://d28hbaebvkopun.cloudfront.net/wsg/project`);
+ await page.getByRole('button', { name: 'Select Project' }).click({ timeout: 10000 });
+await page.getByRole('option', { name: 'Test 1' }).click({ timeout: 10000 });
       await page.getByText('Accounts').click();
 })
 

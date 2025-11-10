@@ -15,19 +15,6 @@ const testProject = {
   installationType: 'Installation A Type',
 };
 
-async function login(page) {
-  await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  await page.getByRole('textbox', { name: 'Email' }).fill(credentials.email);
-  await page.getByRole('textbox', { name: 'Password' }).fill(credentials.password);
-  await page.getByRole('button', { name: 'Log In' }).click();
-}
-
-async function navigateToProjectSelection(page) {
-  await page.getByRole('button').filter({ hasText: /^$/ }).click(); 
-  await page.getByText('Projects').click();
-  await page.getByRole('button', { name: 'Select Project' }).click();
-  await page.getByRole('option', { name: 'Test for Qualification' }).click();
-}
 
 test.describe('Project Management Tests', () => {
   test.beforeEach(async ({ page }) => {

@@ -2,11 +2,6 @@ import { test, expect } from '@playwright/test';
 import { loginAdmin } from '../helpers/auth.js';
 
 
-async function login(page) {
-  await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  await loginAdmin(page);
-  await page.getByText('Accounts').click();
-}
 
 
 // === Sorting Status Column Tests ===
@@ -14,7 +9,7 @@ test.describe('Sorting Status Column', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
      await page.getByRole('button', { name: 'Select Project' }).click();
-      await page.getByRole('option', { name: 'Test 1' }).click();
+await page.getByRole('option', { name: 'Test 1' }).click({ timeout: 10000 });
       await page.getByText('Accounts').click();
 })
   

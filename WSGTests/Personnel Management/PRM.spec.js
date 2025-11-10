@@ -19,11 +19,7 @@ const testEditPersonnel = {
   Projects: 'Test 1',
 };
 
-async function login(page) {
-  await page.goto('https://d28hbaebvkopun.cloudfront.net/auth/login');
-  // await loginAdmin(page);
-  await page.getByText('Personnel').click();
-}
+
 
 
 test.describe('Personnel Management', () => {

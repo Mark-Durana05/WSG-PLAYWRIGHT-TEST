@@ -1,0 +1,6 @@
+[
+  { "role": "Admin", "username": "admin@jlabs.team", "password": "123456", "canEditUser": true, "canAddData": true, "canDeleteData": true, "canDisableUser": true, "flangeSideBar": true, "canCopyData": true, "drawingSideBar": true, "canUpdateData": true, "toolsSideBar": true, "canExportData": true },
+  { "role": "Monitor", "username": "mcdurana+0023@jlabs.team", "password": "aI:Z?cheiMu7*h\\", "canEditUser": true, "canAddData": true, "canDeleteData": true, "canDisableUser": true, "flangeSideBar": false, "drawingSideBar": false, "canUpdateData": false, "toolsSideBar": false, "canExportData": false    },
+  { "role": "Viewer", "username": "mcdurana+229@jlabs.team", "password": "4dC%{!syl%})3eN", "canEditUser": false, "canAddData": false, "canDeleteData": false, "canDisableUser": false, "flangeSideBar": true, "canCopyData": false, "drawingSideBar": true, "canUpdateData": false, "toolsSideBar": true, "canExportData": false    }
+
+]

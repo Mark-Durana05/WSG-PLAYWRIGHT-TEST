@@ -6,7 +6,7 @@ test.describe.serial('Documents Management', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
      await page.getByRole('button', { name: 'Select Project' }).click();
-      await page.getByRole('option', { name: 'Test 1' }).click();
+await page.getByRole('option', { name: 'Test 1' }).click({ timeout: 10000 });
   });
 let num;
 test('Verify that users can add new documents', async ({ page }) => {

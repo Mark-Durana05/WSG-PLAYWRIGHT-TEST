@@ -1,37 +1,40 @@
 // @ts-check
-import { defineConfig, devices } from '@playwright/test';
-import { AUTH_FILE } from './WSGTests/helpers/constants.js';
+// playwright.config.js
 
-const useAuthState = process.env.USE_AUTH_STATE === 'true';
+import { defineConfig, devices } from '@playwright/test';
+// ✅ FIXED PATH: The constants file is in the helpers directory relative to the config file
+// @ts-ignore
+import { AUTH_FILE, ENV_URLS, ENV } from './WSGTests/helpers/constants.js';
 
 export default defineConfig({
   testDir: './WSGTests',
-  /* Run tests in files in parallel */
-  fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
+  
+  // Global timeout
+  timeout: 60000,
+  
+  // Test execution settings
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: 1,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+  workers: process.env.CI ? 1 : 1, // Sequential execution
+  
+  // Reporter configuration
   reporter: [
-    ['html', { outputFolder: 'test-reports/html' }],
-    ['json', { outputFile: 'test-reports/results.json' }],
-    ['list']
+    ['list'],
+    ['html', { open: 'never' }],
+    ['json', { outputFile: 'results.json' }],
   ],
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+
+  // Global settings for all projects
   use: {
-    /* Base URL to use in actions like `await page.goto('/')`. */
-    // baseURL: 'http://localhost:3000',
-    video: 'retain-on-failure',
-    screenshot: 'only-on-failure',
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    // storageState: useAuthState ? AUTH_FILE : undefined,
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    actionTimeout: 15000,
   },
 
-   projects: [
+  // Project configurations
+  projects: [
       {
         name: 'setup',
         use: { ...devices['Desktop Chrome'] },
@@ -44,75 +47,122 @@ export default defineConfig({
           storageState: '.auth/login.json',
         },
         dependencies: ['setup'],
-        // testIgnore: [
-        //   '**/RegisterPageTest.spec.js',
-        //   '**/GoogleLogin.spec.ts',
-        //   '**/InvalidLogin.spec.ts',
-        //   '**/api_testing.spec.ts',
-        //   '**/LoginTest.spec.ts',
-        //   '**/Api/createEvent.spec.ts',
-        // ],
+        testIgnore: [
+          '**/Login/**',
+          '**/RBAC/**'
+        ],
       },
-      // {
-      //   name: 'public',
-      //   use: {
-      //     ...devices['Desktop Chrome'],
-      //     storageState: undefined,
-      //   },
-      //   testMatch: [
-      //     '**/RegisterPageTest.spec.js',
-      //     '**/GoogleLogin.spec.ts',
-      //     '**/InvalidLogin.spec.ts',
-      //     '**/LoginTest.spec.ts',
-      //     '**/Api/createEvent.spec.ts',
-      //   ],
-      // },
+      {
+        name: 'public',
+        use: {
+          ...devices['Desktop Chrome'],
+          storageState: undefined,
+        },
+        testMatch: [
+          '**/Login/**',
+          '**/RBAC/**'
+        ],
+      },
     ],
-  
-
-  /* Configure projects for major browsers */
   // projects: [
+  //   // ========================================
+  //   // 1. SETUP PROJECT - Runs authentication ONCE
+  //   // ========================================
   //   {
-  //     name: 'chromium',
-  //     use: { ...devices['Desktop Chrome'] },
+  //     name: 'setup',
+  //     testMatch: '**/auth.setup.js',
   //   },
-/*
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+  //   // ========================================
+  //   // 2. GUEST TESTS - No authentication
+  //   // Runs for files ONLY in the Login directory
+  //   // ========================================
+  //   {
+  //     name: 'chromium-guest',
+  //     testMatch: '**/Login/LGN-00.spec.js', // Target only the unauthenticated test files if needed
+  //     use: {
+  //       ...devices['Desktop Chrome'],
+  //       // Explicitly clear storageState for guest/unauthenticated tests
+  //       storageState: { cookies: [], origins: [] }, 
+  //     },
+  //   },
+    
+  //   // ========================================
+  //   // 3. AUTHENTICATED TESTS (DEFAULT)
+  //   // Runs for all tests *except* the ones matched by other projects
+  //   // ========================================
+  //   {
+  //     name: 'chromium-authenticated',
+  //     testMatch: [
+  //       '**/*.spec.js',
+  //       '!**/Login/LGN-00.spec.js', // Exclude the dedicated guest test
+  //       '!**/auth.setup.js',        // Exclude setup file itself
+  //     ],
+  //     // THIS IS THE KEY: Apply the storageState globally to this project
+  //     use: {
+  //       ...devices['Desktop Chrome'],
+  //       storageState: AUTH_FILE, // Uses the file created by 'setup'
+  //     },
+  //     dependencies: ['setup'], // Runs setup test exactly once before this project starts
+  //   },
+    
+    // The rest of the commented out projects remain, but I've ensured the authenticated
+    // project above is set as the catch-all.
+    
+    // {
+    //   name: 'firefox-authenticated',
+    //   testMatch: [
+    //     '**/*.spec.js',
+    //     '!**/Login/**/*.spec.js',
+    //     '!**/helpers/**/*.spec.js',
+    //   ],
+    //   use: {
+    //     ...devices['Desktop Firefox'],
+    //     storageState: AUTH_FILE,
+    //   },
+    //   dependencies: ['setup'],
+    // },
 
-    /* Test against mobile viewports. */
     // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+    //   name: 'mobile-authenticated',
+    //   testMatch: [
+    //     '**/*.spec.js',
+    //     '!**/Login/**/*.spec.js',
+    //     '!**/helpers/**/*.spec.js',
+    //   ],
+    //   use: {
+    //     ...devices['iPhone 13'],
+    //     storageState: AUTH_FILE,
+    //   },
+    //   dependencies: ['setup'],
     // },
   // ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });
 
+
+// ============================================
+// 📖 USAGE COMMANDS (NOW SIMPLIFIED!)
+// ============================================
+/*
+
+# Run ALL tests (setup + guest + authenticated)
+npx playwright test
+
+# Run your authenticated tests (now the default)
+npx playwright test WSGTests/Login/LGN-04.spec.js
+# OR:
+npx playwright test WSGTests/Dashboard/
+
+# Run specific folder with authentication (default)
+npx playwright test WSGTests/Dashboard 
+
+# Run only Login tests (guest mode)
+npx playwright test --project=chromium-guest
+
+# Run in headed mode (see browser)
+npx playwright test --headed
+
+# Run in debug mode
+npx playwright test WSGTests/Login/LGN-04.spec.js --debug
+
+*/

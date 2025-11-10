@@ -1,14 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { LoginUrl } from '../helpers/auth.js';
 import path from 'path';
 
 
 test.describe.serial('Flange Management(Documents)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(`https://d28hbaebvkopun.cloudfront.net/auth/login`);
-     await page.getByRole('button', { name: 'Select Project' }).click();
-    await page.getByRole('option', { name: 'Test 1' }).click({ timeout: 60000 });
+    LoginUrl(page);
       await page.getByRole('button', { name: 'Flange Register' }).click();
-      await page.locator('tr:nth-child(3) > td > .checkbox > span').click();
+      await page.getByText('JD-001', { exact: true }).first().click();
      await page.getByText('Documents').nth(1).click();
   });
 let num;
