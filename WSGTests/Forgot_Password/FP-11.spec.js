@@ -8,13 +8,14 @@ npx playwright test WSGTests/Forgot_Password/FP-11.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
+import { waitForRateLimit } from '..rateLimiter.js';
 
 test('Verify if systems prevents brute force code attempts', async ({ page, context }) => {
     
     // Use existing test account
     const testEmail = 'wsgadminplaywright@mailnesia.com';
     
-    
+    await waitForRateLimit(testEmail, 65);
     // --- PART 1: REQUEST PASSWORD RESET CODE ---
     
     // 1. Navigate to login page

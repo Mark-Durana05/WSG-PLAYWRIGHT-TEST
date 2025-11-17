@@ -12,3 +12,9 @@ export const ADMIN_EMAIL = 'admin@jlabs.team';
 export const ADMIN_PASSWORD = '123456';
 export const AUTH_FILE = 'playwright/.auth/user.json';
 export const AUTH_DIR = AUTH_FILE.substring(0, AUTH_FILE.lastIndexOf('/'));
+
+export const TEST_ACCOUNTS = {
+    FP_PRIMARY: 'wsgadminplaywright@mailnesia.com',
+    FP_SECONDARY: 'wsgadminplaywright2@mailnesia.com',
+    FP_TERTIARY: 'wsgadminplaywright3@mailnesia.com',
+};

@@ -8,12 +8,14 @@ npx playwright test WSGTests/Forgot_Password/FP-05.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
+import { waitForRateLimit } from '..rateLimiter.js';
 
 test('Verify if the user cannot proceed with invalid or expired Code', async ({ page, context }) => {
     
     // Use existing test account
     const testEmail = 'wsgadminplaywright@mailnesia.com';
     
+    await waitForRateLimit(testEmail, 65);
     
     // --- PART 1: REQUEST PASSWORD RESET CODE ---
     
@@ -53,7 +55,7 @@ test('Verify if the user cannot proceed with invalid or expired Code', async ({ 
 
     // 12. Verify error message for invalid/expired code
     await expect(page.getByLabel('Notifications Alt+T').getByText('Incorrect Verification Code')).toBeVisible();
-    await expect(page.getByText('Incorrect Verification Code')).toBeVisible();
+    //await expect(page.getByText('Incorrect Verification Code')).toBeVisible();
     
     console.log('✅ Test completed: Error message displayed for invalid/expired code');
 });

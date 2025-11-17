@@ -8,6 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-02.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
+import { waitForRateLimit } from '..rateLimiter.js'; 
 
 test('Verify if the system sends a Code when user submits valid email', async ({ page, context }) => {
     
@@ -15,7 +16,8 @@ test('Verify if the system sends a Code when user submits valid email', async ({
     const testEmail = 'wsgadminplaywright@mailnesia.com';
     const emailPrefix = testEmail.split('@')[0];
     
-    
+    await waitForRateLimit(testEmail, 65);
+
     // --- PART 1: NAVIGATE TO FORGOT PASSWORD PAGE ---
     
     // 1. Navigate to login page

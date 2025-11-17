@@ -48,7 +48,7 @@ export default defineConfig({
         },
         dependencies: ['setup'],
         testIgnore: [
-          '**/Login/**',
+          '**/Forgot_Password/**', 
           '**/RBAC/**'
         ],
       },
@@ -59,7 +59,7 @@ export default defineConfig({
           storageState: undefined,
         },
         testMatch: [
-          '**/Login/**',
+          '**/Forgot_Password/**', 
           '**/RBAC/**'
         ],
       },

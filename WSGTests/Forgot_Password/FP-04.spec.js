@@ -16,7 +16,7 @@ test('Verify if the user can enter and validate code', async ({ page, context })
     const emailPrefix = testEmail.split('@')[0];
     const newPassword = 'NewPassword123!';
     
-    
+ 
     // --- PART 1: REQUEST PASSWORD RESET CODE ---
     
     // 1. Navigate to login page

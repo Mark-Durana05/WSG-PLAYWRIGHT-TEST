@@ -8,6 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-06.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
+import { waitForRateLimit } from '..rateLimiter.js';
 
 test('Verify if the user can reset password after Code verification', async ({ page, context }) => {
     
@@ -16,7 +17,7 @@ test('Verify if the user can reset password after Code verification', async ({ p
     const emailPrefix = testEmail.split('@')[0];
     const newPassword = 'NewPassword123!';
     
-    
+    await waitForRateLimit(testEmail, 65);
     // --- PART 1: REQUEST PASSWORD RESET CODE ---
     
     // 1. Navigate to login page

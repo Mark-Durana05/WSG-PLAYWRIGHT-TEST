@@ -8,6 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-03.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
+import { waitForRateLimit } from '..rateLimiter.js';
 
 test('Verify if the user cannot proceed with unregistered email', async ({ page }) => {
     
@@ -15,6 +16,7 @@ test('Verify if the user cannot proceed with unregistered email', async ({ page 
     const unregisteredEmail = `nonexistent${Date.now()}@mailnesia.com`;
     const baseUrl = ENV_URLS[ENV];
     
+    await waitForRateLimit(testEmail, 65);
     
     // --- PART 1: NAVIGATE TO FORGOT PASSWORD PAGE ---
     
