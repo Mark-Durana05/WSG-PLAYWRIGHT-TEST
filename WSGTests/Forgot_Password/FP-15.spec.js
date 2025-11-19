@@ -8,7 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-15.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
-import { waitForRateLimit } from '..rateLimiter.js';
+import { waitForRateLimit } from '../helpers/rateLimiter.js';
 
 test('Same with FP-06: Verify if user is redirected to login after successful reset and can log in with new password', async ({ page, context }) => {
     

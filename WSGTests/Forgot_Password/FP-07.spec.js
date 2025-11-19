@@ -8,7 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-07.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
-import { waitForRateLimit } from '..rateLimiter.js';
+import { waitForRateLimit } from '../helpers/rateLimiter.js';
 
 test('Verify if the user can reset password with reused old password', async ({ page, context }) => {
     

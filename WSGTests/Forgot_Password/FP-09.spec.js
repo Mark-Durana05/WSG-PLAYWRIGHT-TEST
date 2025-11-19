@@ -8,7 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-09.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
-import { waitForRateLimit } from '../rateLimiter.js';
+import { waitForRateLimit } from '../helpers/rateLimiter.js';
 
 test('Verify if the user can request code resend', async ({ page, context }) => {
     

@@ -8,7 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-11.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
-import { waitForRateLimit } from '..rateLimiter.js';
+import { waitForRateLimit } from '../helpers/rateLimiter.js';
 
 test('Verify if systems prevents brute force code attempts', async ({ page, context }) => {
     

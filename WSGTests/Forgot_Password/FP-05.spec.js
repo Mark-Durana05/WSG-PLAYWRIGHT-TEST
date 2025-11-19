@@ -8,7 +8,7 @@ npx playwright test WSGTests/Forgot_Password/FP-05.spec.js
 
 import { test, expect } from '@playwright/test';
 import { ENV_URLS, ENV } from '../helpers/constants.js';
-import { waitForRateLimit } from '..rateLimiter.js';
+import { waitForRateLimit } from '../helpers/rateLimiter.js';
 
 test('Verify if the user cannot proceed with invalid or expired Code', async ({ page, context }) => {
     
