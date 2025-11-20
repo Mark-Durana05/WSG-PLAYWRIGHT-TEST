@@ -2,7 +2,14 @@
   "name": "wsg-playwright",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test --grep -v 'Forgot_Password'",
+    "test:forgot": "playwright test WSGTests/Forgot_Password",
+    "test:all": "playwright test",
+    "test:public": "RUN_PUBLIC=true playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

@@ -2,10 +2,10 @@
 /*
 
 Whole folder: 
-npx playwright test WSGTests/System_Variables --project=chromium-authenticated --workers=1 --retries=0 --reporter=list,html --timeout=60000 --headed
+npx playwright test WSGTests/System_Variables --workers=1 --headed
 
 Single file:
-npx playwright test WSGTests/System_Variables/SV-01.spec.js --project=chromium-authenticated --workers=1 --retries=0 --reporter=list,html --timeout=60000 --headed
+npx playwright test WSGTests/System_Variables/SV-01.spec.js --workers=1 --headed
 
 Headless mode (recommended for CI/CD):
 npx playwright test WSGTests/System_Variables/SV-01.spec.js --project=chromium-authenticated --workers=1 --retries=0 --reporter=list,html --timeout=60000

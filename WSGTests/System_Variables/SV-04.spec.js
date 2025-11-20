@@ -26,7 +26,7 @@ test('Verify if the user can add Supplier in Tools', async ({ page }) => {
   await page.getByRole('button', { name: 'System Variables' }).click();
   await expect(page.getByText('System Variables')).toBeVisible({ timeout: 10000 });
   
-  await page.getByRole('button', { name: 'Tools' }).nth(1).click();
+  await page.getByRole('button', { name: 'Tools' }).click();
   await page.locator('#ddTools').click();
   console.log('✓ Navigated to System Variables > Tools');
   
@@ -56,8 +56,8 @@ test('Verify if the user can add Supplier in Tools', async ({ page }) => {
   console.log('\nTest 2: Select Type and verify Add Supplier becomes enabled...');
   
   // First, create a Type if needed or use existing one
-  await page.getByRole('button', { name: 'Tools' }).nth(0).click(); // Switch to Type tab
-  await page.locator('#ddType').click();
+  await page.getByRole('button', { name: 'Tools' }).click(); // Switch to Type tab
+  // await page.locator('#ddType').click();
   
   // Create a unique type for this test
   const uniqueType = `SupplierType_${Date.now()}`;
@@ -68,7 +68,7 @@ test('Verify if the user can add Supplier in Tools', async ({ page }) => {
   console.log(`✓ Created Type: ${uniqueType}`);
   
   // Now go back to Supplier section
-  await page.getByRole('button', { name: 'Tools' }).nth(1).click(); // Back to Supplier
+  await page.getByRole('button', { name: 'Tools' }).click(); // Back to Supplier
   await page.locator('#ddTools').click();
   
   // Select the type

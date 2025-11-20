@@ -1,7 +1,7 @@
 {
   "config": {
-    "configFile": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\playwright.config.js",
-    "rootDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/WSGTests",
+    "configFile": "C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\playwright.config.js",
+    "rootDir": "C:/Users/ralph_/Documents/JLabs/AutomatedTests/wsg-playwright/WSGTests",
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
@@ -39,54 +39,18 @@
     "quiet": false,
     "projects": [
       {
-        "outputDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/test-results",
+        "outputDir": "C:/Users/ralph_/Documents/JLabs/AutomatedTests/wsg-playwright/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
-        "id": "setup",
-        "name": "setup",
-        "testDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/WSGTests",
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/ralph_/Documents/JLabs/AutomatedTests/wsg-playwright/WSGTests",
         "testIgnore": [],
-        "testMatch": [
-          "/.*\\.setup\\.ts/"
-        ],
-        "timeout": 60000
-      },
-      {
-        "outputDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/test-results",
-        "repeatEach": 1,
-        "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
-        "id": "behind-login",
-        "name": "behind-login",
-        "testDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/WSGTests",
-        "testIgnore": [
-          "**/Login/**",
-          "**/RBAC/**"
-        ],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
-        ],
-        "timeout": 60000
-      },
-      {
-        "outputDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/test-results",
-        "repeatEach": 1,
-        "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
-        "id": "public",
-        "name": "public",
-        "testDir": "C:/Users/Mark/OneDrive/Desktop/wsg-playwright/WSGTests",
-        "testIgnore": [],
-        "testMatch": [
-          "**/Login/**",
-          "**/RBAC/**"
         ],
         "timeout": 60000
       }
@@ -100,648 +64,99 @@
   },
   "suites": [
     {
-      "title": "RBAC\\RBAC-04.spec.js",
-      "file": "RBAC/RBAC-04.spec.js",
+      "title": "Forgot_Password\\FP-02.spec.js",
+      "file": "Forgot_Password/FP-02.spec.js",
       "column": 0,
       "line": 0,
-      "specs": [],
-      "suites": [
+      "specs": [
         {
-          "title": "RBAC: Admin | Tools",
-          "file": "RBAC/RBAC-04.spec.js",
-          "line": 95,
-          "column": 8,
-          "specs": [
+          "title": "Verify if the system sends a Code when user submits valid email",
+          "ok": false,
+          "tags": [],
+          "tests": [
             {
-              "title": "should see Tools button for Admin",
-              "ok": true,
-              "tags": [],
-              "tests": [
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
                 {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24375,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('textbox', { name: 'Please enter OTP character 1' })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Please enter OTP character 1' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('textbox', { name: 'Please enter OTP character 1' })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Please enter OTP character 1' })\u001b[22m\n\n    at C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\WSGTests\\Forgot_Password\\FP-02.spec.js:44:87",
+                    "location": {
+                      "file": "C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\WSGTests\\Forgot_Password\\FP-02.spec.js",
+                      "column": 87,
+                      "line": 44
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 42 |\u001b[39m     \n \u001b[90m 43 |\u001b[39m     \u001b[90m// 6. Verify OTP input fields appear (indicates code was requested)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Please enter OTP character 1'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m     \n \u001b[90m 46 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`✓ Code request submitted for: ${testEmail}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m     \u001b[0m"
+                  },
+                  "errors": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 51,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:22:50.773Z",
-                      "annotations": [],
-                      "attachments": []
+                      "location": {
+                        "file": "C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\WSGTests\\Forgot_Password\\FP-02.spec.js",
+                        "column": 87,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('textbox', { name: 'Please enter OTP character 1' })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Please enter OTP character 1' })\u001b[22m\n\n\n\u001b[0m \u001b[90m 42 |\u001b[39m     \n \u001b[90m 43 |\u001b[39m     \u001b[90m// 6. Verify OTP input fields appear (indicates code was requested)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Please enter OTP character 1'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m     \n \u001b[90m 46 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`✓ Code request submitted for: ${testEmail}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m     \u001b[0m\n\u001b[2m    at C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\WSGTests\\Forgot_Password\\FP-02.spec.js:44:87\u001b[22m"
                     }
                   ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-7624d812331f3f4b3b7b",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 112,
-              "column": 9
-            },
-            {
-              "title": "should see Edit button for Admin",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
+                  "stdout": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 2309,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:06.145Z",
-                      "annotations": [],
-                      "attachments": []
+                      "text": "✓ Request allowed for wsgadminplaywright@mailnesia.com\n"
                     }
                   ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-f518dea43d5f0dad986f",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 122,
-              "column": 9
-            },
-            {
-              "title": "should see Add button for Admin",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2025-11-20T09:31:26.225Z",
                   "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
+                  "attachments": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 19,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:08.488Z",
-                      "annotations": [],
-                      "attachments": []
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\test-results\\Forgot_Password-FP-02-Veri-49e5d-en-user-submits-valid-email-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\test-results\\Forgot_Password-FP-02-Veri-49e5d-en-user-submits-valid-email-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\test-results\\Forgot_Password-FP-02-Veri-49e5d-en-user-submits-valid-email-chromium\\error-context.md"
                     }
                   ],
-                  "status": "expected"
+                  "errorLocation": {
+                    "file": "C:\\Users\\ralph_\\Documents\\JLabs\\AutomatedTests\\wsg-playwright\\WSGTests\\Forgot_Password\\FP-02.spec.js",
+                    "column": 87,
+                    "line": 44
+                  }
                 }
               ],
-              "id": "97effa5720a128c9f61a-efa3602e9dd500b64a15",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 139,
-              "column": 9
-            },
-            {
-              "title": "should see Export button for Admin",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 19,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:08.544Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-5e58e680a2c0d8446da1",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 155,
-              "column": 9
-            },
-            {
-              "title": "should see Delete button for Admin",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 14,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:08.603Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-78b015238d7d1414dabc",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 171,
-              "column": 9
+              "status": "unexpected"
             }
-          ]
-        },
-        {
-          "title": "RBAC: Monitor | Tools",
-          "file": "RBAC/RBAC-04.spec.js",
-          "line": 95,
-          "column": 8,
-          "specs": [
-            {
-              "title": "should not see Tools button for Monitor",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 25,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "Tools button not visible for this role - skipping navigation\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:08.890Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-402b4f807197197bf820",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 112,
-              "column": 9
-            },
-            {
-              "title": "should see Edit button for Monitor",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                        "line": 126,
-                        "column": 14
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 7,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "Role Monitor does not have access to Tools - skipping test\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:23.322Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                            "line": 126,
-                            "column": 14
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-bdad03242191638df35f",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 122,
-              "column": 9
-            },
-            {
-              "title": "should see Add button for Monitor",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                        "line": 142,
-                        "column": 14
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 7,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "Role Monitor does not have access to Tools - skipping test\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:23.373Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                            "line": 142,
-                            "column": 14
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-b442228cff93057872c7",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 139,
-              "column": 9
-            },
-            {
-              "title": "should not see Export button for Monitor",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                        "line": 158,
-                        "column": 14
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 7,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "Role Monitor does not have access to Tools - skipping test\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:23.423Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                            "line": 158,
-                            "column": 14
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-90688b1a28358d91083f",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 155,
-              "column": 9
-            },
-            {
-              "title": "should see Delete button for Monitor",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                        "line": 174,
-                        "column": 14
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 8,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "Role Monitor does not have access to Tools - skipping test\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:23.472Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "C:\\Users\\Mark\\OneDrive\\Desktop\\wsg-playwright\\WSGTests\\RBAC\\RBAC-04.spec.js",
-                            "line": 174,
-                            "column": 14
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-0c49cf0124e03bbcd559",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 171,
-              "column": 9
-            }
-          ]
-        },
-        {
-          "title": "RBAC: Viewer | Tools",
-          "file": "RBAC/RBAC-04.spec.js",
-          "line": 95,
-          "column": 8,
-          "specs": [
-            {
-              "title": "should see Tools button for Viewer",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 20,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:23.702Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-f373b53348bbe91a44ea",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 112,
-              "column": 9
-            },
-            {
-              "title": "should not see Edit button for Viewer",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1811,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:38.613Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-8d147627b1fcc67e9b12",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 122,
-              "column": 9
-            },
-            {
-              "title": "should not see Add button for Viewer",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 18,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:40.463Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-dc3d230de8fdc2839a7f",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 139,
-              "column": 9
-            },
-            {
-              "title": "should not see Export button for Viewer",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 18,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:40.518Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-ac20c458cbffbb0ef643",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 155,
-              "column": 9
-            },
-            {
-              "title": "should not see Delete button for Viewer",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "public",
-                  "projectName": "public",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 15,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-07T12:23:40.570Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "97effa5720a128c9f61a-f852f22ee04251233cad",
-              "file": "RBAC/RBAC-04.spec.js",
-              "line": 171,
-              "column": 9
-            }
-          ]
+          ],
+          "id": "cd356bb89205858ec356-2bdd641fde0cd1df8169",
+          "file": "Forgot_Password/FP-02.spec.js",
+          "line": 13,
+          "column": 5
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-11-07T12:22:48.266Z",
-    "duration": 52727.396,
-    "expected": 11,
-    "skipped": 4,
-    "unexpected": 0,
+    "startTime": "2025-11-20T09:31:24.160Z",
+    "duration": 27921.278,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
     "flaky": 0
   }
 }

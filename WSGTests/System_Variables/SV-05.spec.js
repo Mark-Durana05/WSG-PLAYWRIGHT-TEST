@@ -26,7 +26,7 @@ test('Verify if the user can add Model in Tools', async ({ page }) => {
   await page.getByRole('button', { name: 'System Variables' }).click();
   await expect(page.getByText('System Variables')).toBeVisible({ timeout: 10000 });
   
-  await page.getByRole('button', { name: 'Tools' }).nth(1).click();
+  await page.getByRole('button', { name: 'Tools' }).click();
   await page.locator('#ddTools').click();
   console.log('✓ Navigated to System Variables > Tools');
   
@@ -57,8 +57,8 @@ test('Verify if the user can add Model in Tools', async ({ page }) => {
   
   // Create a unique type
   const uniqueType = `ModelType_${Date.now()}`;
-  await page.getByRole('button', { name: 'Tools' }).nth(0).click(); // Switch to Type tab
-  await page.locator('#ddType').click();
+  await page.getByRole('button', { name: 'Tools' }).click(); // Switch to Type tab
+  //await page.locator('#ddType').click();
   
   await page.locator('div').filter({ hasText: /^Type$/ }).getByRole('button').click();
   await page.getByRole('textbox', { name: 'Add Type' }).fill(uniqueType);

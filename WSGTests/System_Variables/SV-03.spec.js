@@ -26,7 +26,7 @@ test('Verify if the user can add Type in Tools', async ({ page }) => {
   await page.getByRole('button', { name: 'System Variables' }).click();
   await expect(page.getByText('System Variables')).toBeVisible({ timeout: 10000 });
   
-  await page.getByRole('button', { name: 'Tools' }).nth(1).click();
+  await page.getByRole('button', { name: 'Tools' }).click();
   await page.locator('#ddTools').click();
   console.log('✓ Navigated to System Variables > Tools');
   

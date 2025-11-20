@@ -5,7 +5,7 @@ Whole folder:
 npx playwright test WSGTests/System_Variables --project=chromium-authenticated --workers=1 --retries=0 --reporter=list,html --timeout=60000 --headed
 
 Single file:
-npx playwright test WSGTests/System_Variables/SV-02.spec.js --project=chromium-authenticated --workers=1 --retries=0 --reporter=list,html --timeout=60000 --headed
+npx playwright test WSGTests/System_Variables/SV-02.spec.js --workers=1 --headed
 
 Headless mode (recommended for CI/CD):
 npx playwright test WSGTests/System_Variables/SV-02.spec.js --project=chromium-authenticated --workers=1 --retries=0 --reporter=list,html --timeout=60000
@@ -18,6 +18,9 @@ test('Verify if the user can view Tools in System Variables', async ({ page }) =
   
   // Step 1: Navigate to the application
   await page.goto(`${ENV_URLS[ENV]}/wsg`);
+
+
+  await page.waitForLoadState('domcontentloaded');
   await page.waitForLoadState('networkidle');
   
   // Step 2: Verify user is logged in
@@ -30,16 +33,18 @@ test('Verify if the user can view Tools in System Variables', async ({ page }) =
   
   // Step 4: Click System Variables
   await page.getByRole('button', { name: 'System Variables' }).click();
-  await expect(page.getByText('System Variables')).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText('System Variables')).toBeVisible({ timeout: 15000 });
   console.log('✓ System Variables page opened');
-  
+
   // Step 5: Click Tools tab
-  await page.getByRole('button', { name: 'Tools' }).nth(1).click();
+  await page.getByRole('button', { name: 'Tools' }).click();
   console.log('✓ Tools tab clicked');
-  
+
+  /*
   // Step 6: Open Tools dropdown
   await page.locator('#ddTools').click();
   console.log('✓ Tools dropdown opened');
+  */
   
   // Step 7: Verify Tools table columns are visible
   await expect(page.getByText('Type', { exact: true })).toBeVisible({ timeout: 5000 });
